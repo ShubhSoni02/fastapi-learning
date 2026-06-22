@@ -8,6 +8,10 @@ from app.models import Base
 from app.config import settings
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
+print("HOST:", settings.database_hostname)
+print("DB:", settings.database_name)
+print("USER:", settings.database_username)
+
 config = context.config
 config.set_main_option("sqlalchemy.url", f"postgresql://{settings.database_username}:{settings.database_password}@{settings.database_hostname}:{settings.database_port}/{settings.database_name}")
 # Interpret the config file for Python logging.
